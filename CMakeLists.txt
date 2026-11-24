@@ -34,6 +34,9 @@ find_package(CURL CONFIG REQUIRED)
 # Add tiktoken as a subdirectory
 add_subdirectory(external/tiktoken)
 
+# Add csv-parser as a subdirectory (vendored in external/csv-parser)
+add_subdirectory(external/csv-parser)
+
 if(WIN32)
     # 1. Define the CUDA toolkit root path FIRST
     set(CUDAToolkit_ROOT "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v12.8")
@@ -127,6 +130,11 @@ add_executable(LargeLanguageModelcpp src/dataPreparationAndSampling.cpp
         src/TrainedGpt/textGeneration/ModelLoaderFactory.cpp
         include/TrainedGpt/textGeneration/LoadUtil.hpp
         src/TrainedGpt/textGeneration/textGenerationGpt2.cpp
+        include/FineTuning/tsv.hpp
+        include/FineTuning/FineTuningApplied.hpp
+        src/FineTuning/FineTuningApplied.cpp
+        include/FineTuning/RandomSplit.hpp
+        include/FineTuning/SpamDatasets.hpp
 )
 
 target_include_directories(LargeLanguageModelcpp PRIVATE
@@ -207,6 +215,7 @@ endif()
 
 target_link_libraries(LargeLanguageModelcpp PRIVATE
         tiktoken
+        csv
         PCRE2::8BIT
         CURL::libcurl
 )
@@ -230,4 +239,12 @@ if(WIN32)
             ${TORCH_DLLS}
             "$<TARGET_FILE_DIR:LargeLanguageModelcpp>"
     )
+endif()
+
+# Enable ccache if available
+find_program(CCACHE_PROGRAM ccache)
+if(CCACHE_PROGRAM)
+    set(CMAKE_C_COMPILER_LAUNCHER "${CCACHE_PROGRAM}")
+    set(CMAKE_CXX_COMPILER_LAUNCHER "${CCACHE_PROGRAM}")
+    message(STATUS "ccache found and enabled")
 endif()

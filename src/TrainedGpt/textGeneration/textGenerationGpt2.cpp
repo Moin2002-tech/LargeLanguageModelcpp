@@ -24,9 +24,9 @@ TEST_CASE("textGeneration") {
     model->eval();
     torch::NoGradGuard ng;
 
-    torch::manual_seed(123);
-    torch::Tensor idx = data.textToTokenIds("every effort moves you").to(device);
-    auto generateTokes = generate_with_temperature(model,idx,700,cfg.context_length,25,0.8);
+    torch::manual_seed(773);
+    torch::Tensor idx = data.textToTokenIds("A wise man Said: He Who leads war for his fellow friend and family. Will Defeat his Enemy!!").to(device);
+    auto generateTokes = generate_with_temperature(model,idx,250,cfg.context_length,30,0.8);
     std::string text = data.tokenIdsToText(generateTokes);
     std::cout<<text<<std::endl;
 
