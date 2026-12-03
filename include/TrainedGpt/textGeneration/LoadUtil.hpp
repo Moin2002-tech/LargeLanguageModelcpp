@@ -11,6 +11,8 @@ inline void copy_into(torch::Tensor dst, const torch::Tensor& src, const char* w
     TORCH_CHECK(dst.sizes() == src.sizes(),
                 "Shape mismatch for ", what, ": ", dst.sizes(), " vs ", src.sizes());
     torch::NoGradGuard ng;
-    dst.copy_(src);
+    // Move src to the same device as dst so this works on both CPU and CUDA.
+    torch::Tensor src_on_device = src.to(dst.device());
+    dst.copy_(src_on_device);
 }
 #endif //LARGELANGUAGEMODELCPP_LOADUTIL_HPP

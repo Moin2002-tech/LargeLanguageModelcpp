@@ -40,7 +40,20 @@ public:
         return pos_emb;
     }
 
+    auto getOuthead() {
+        return outHead;
+    }
 
+    void setOutHead(auto &out) {
+        this->outHead = out;
+    }
+
+    auto getFinalNorm() {
+        return finalNorm;
+    }
+    auto gettrf_block() {
+        return trf_block;
+    }
 
 
 };TORCH_MODULE(gpt2mhl);
